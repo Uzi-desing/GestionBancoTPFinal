@@ -1,0 +1,61 @@
+﻿@model IEnumerable<GestionBancoTPFinal.Models.Persona>
+
+@{
+    ViewData["Title"] = "Personas Activas";
+}
+
+<h1>Listado de Personas Activas</h1>
+
+<p>
+    <a asp-action="Index">Volver</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Dni)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Apellido)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Telefono)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdBanco)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Dni)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Apellido)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Telefono)
+                </td>
+                <td>
+                    @(item.Estado ? "Activa" : "Inactiva")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdBancoNavigation.Nombre)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<GestionBancoTPFinal.Models.Credito>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Lista de Creditos</h1>
+
+<p>
+    <a asp-action="Create">Crear Nuevo Credito</a> | <a asp-action="ActualizarIntereses">Actualizar Intereses</a> | <a asp-action="ListarCreditosSaldados">Creditos Saldados</a> | <a asp-controller="Home" asp-action="Index">Página Principal</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NroCredito)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Monto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Intereses)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cuotas)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPersonaNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NroCredito)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Monto)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Intereses)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cuotas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Estado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPersonaNavigation.Nombre)
+                @Html.DisplayFor(modelItem => item.IdPersonaNavigation.Apellido)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdCredito">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.IdCredito">Detalle</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

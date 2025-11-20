@@ -1,0 +1,13 @@
+﻿﻿@{
+ViewData["Title"] = "Inicio";
+}
+
+<h1>Inicio del Banco</h1>
+
+<a asp-controller="Usuario" asp-action="Login">Salir</a>
+
+<ul>
+    <li><a asp-controller="Banco" asp-action="Index">Lista de Bancos</a></li>
+    <li><a asp-controller="Persona" asp-action="Index">Lista de Personas</a></li>
+    <li><a asp-controller="Credito" asp-action="Index">Lista de Creditos</a></li>
+</ul>
