@@ -1,6 +1,7 @@
 # GestionBancoTPFinal
 Query para la base de datos SQLServer:
-REATE DATABASE Banco
+
+CREATE DATABASE Banco
 
 USE Banco
 
